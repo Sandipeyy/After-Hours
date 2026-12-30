@@ -1,34 +1,126 @@
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 
-const openers = [
-  'has the energy of',
-  'moves like',
-  'is basically',
-  'has the planning skills of',
-  'is somehow more confusing than',
-  'brings the same energy as',
-  'is proof that'
-];
-const subjects = [
-  'a loading screen stuck at 99%',
-  'Wi-Fi with one bar',
-  'a group project where nobody reads the instructions',
-  'a phone at 1% battery',
-  'a GPS that keeps saying “recalculating”',
-  'a printer that only works when nobody is watching',
-  'an update that needs 47 restarts',
-  'a tutorial skipped by someone who needs it most',
-  'a calendar with every date crossed out',
-  'a browser with 83 tabs open'
-];
-const endings = [
-  'and still calls it a strategy.',
-  'but somehow remains confident.',
-  'with absolutely no explanation.',
-  'and expects applause for it.',
-  'while the rest of us wait patiently.',
-  'which is honestly impressive in its own way.',
-  'and somehow makes it everyone’s side quest.'
+const roasts = [
+  'has the confidence of a tutorial that skips the important part.',
+  'could lose a staring contest with a loading spinner.',
+  'is the human version of a typo in a password.',
+  'has 47 tabs open and still cannot find the answer.',
+  'would ask a GPS for directions in a straight hallway.',
+  'treats common sense like a limited-time feature.',
+  'has the timing of a notification during a presentation.',
+  'could make a simple yes-or-no question into a trilogy.',
+  'is proof that autocorrect cannot fix everything.',
+  'has a plan, but the plan is still buffering.',
+  'would bring a spoon to a keyboard fight.',
+  'has the strategic thinking of a random button mash.',
+  'could get lost in a room with one door.',
+  'is running on trial-version logic.',
+  'has the energy of a Monday morning update.',
+  'could turn a shortcut into a side quest.',
+  'is the reason instructions come with pictures.',
+  'has a better connection with the loading screen than the internet.',
+  'would forget why they opened the fridge while standing in front of it.',
+  'has the reaction time of a sleepy houseplant.',
+  'could overthink a coin toss.',
+  'is somehow surprised by the consequences of their own plan.',
+  'has a browser history that needs a table of contents.',
+  'would press cancel just to see what happens.',
+  'has the confidence of someone who did not read the question.',
+  'could make a group project feel like a solo survival game.',
+  'is a walking reminder to save your progress.',
+  'has the problem-solving skills of a screen with no touch support.',
+  'would need a map to find the map.',
+  'has the attention span of a pop-up notification.',
+  'could turn a two-minute task into a weekend project.',
+  'is still waiting for the punchline to load.',
+  'has the decision-making speed of a spinning wheel.',
+  'would lose an argument with a terms-and-conditions page.',
+  'is the plot twist nobody asked the tutorial to explain.',
+  'has the organisation of a downloads folder.',
+  'could make a calendar forget what day it is.',
+  'is powered by low battery warnings.',
+  'would click skip tutorial and then ask what to do.',
+  'has the precision of autocorrect on a bad day.',
+  'could make a quiet room ask for peace and quiet.',
+  'is the reason the mute button was invented.',
+  'has a talent for choosing the one option that was not recommended.',
+  'would need a loading bar to finish a thought.',
+  'is a software update disguised as a person.',
+  'could make a straight line take a detour.',
+  'has the memory of a browser in private mode.',
+  'would ask a calculator to double-check two plus two.',
+  'is somehow both the bug and the feature request.',
+  'has the confidence of a typo in a headline.',
+  'could turn a quick reply into a documentary.',
+  'is the human equivalent of a low-storage warning.',
+  'would get outsmarted by a self-checkout machine.',
+  'has the focus of a notification panel during a movie.',
+  'could make a simple recipe require technical support.',
+  'is running on vibes and an outdated manual.',
+  'would forget their own point halfway through making it.',
+  'has the planning skills of a surprise maintenance window.',
+  'could make a coin flip ask for a second opinion.',
+  'is the reason the undo button has job security.',
+  'would open settings and somehow change the wallpaper.',
+  'has the accuracy of a weather app guessing indoors.',
+  'could make a shortcut longer than the original route.',
+  'is a walking example of why previews exist.',
+  'would lose a race against a progress bar.',
+  'has the coordination of two apps fighting for audio.',
+  'could turn a small update into a season finale.',
+  'is the human version of an unanswered FAQ.',
+  'would ask the search bar where the search bar is.',
+  'has the patience of someone waiting for a page to load on one bar.',
+  'could make a password reset forget the password.',
+  'is a reminder that confidence and accuracy are different things.',
+  'would somehow miss a giant button labelled START.',
+  'has the energy of a printer refusing to connect.',
+  'could make a simple plan need patch notes.',
+  'is still negotiating with the first step.',
+  'would use a compass to find the exit sign.',
+  'has the logic of a pop quiz written by a toaster.',
+  'could make a group chat need meeting minutes.',
+  'is the reason the instructions have a summary.',
+  'would put a reminder on the reminder app.',
+  'has a stronger relationship with the snooze button than the alarm.',
+  'could make a one-click action ask for confirmation twice.',
+  'is the human version of a file named final-final-v8.',
+  'would take the scenic route through a loading screen.',
+  'has the confidence of a guess wearing a suit.',
+  'could turn a small typo into a new language.',
+  'is still waiting for their common sense to reconnect.',
+  'would need a tutorial for the tutorial.',
+  'has the same energy as a meeting that could have been a message.',
+  'could make a checklist forget its own boxes.',
+  'is the reason we keep backup plans for backup plans.',
+  'would ask a mirror for a second opinion.',
+  'has the timing of a software restart during a deadline.',
+  'could make a simple choice need a voting system.',
+  'is a walking example of unexpected behaviour.',
+  'would somehow take a wrong turn in a roundabout.',
+  'has the efficiency of copying a file one letter at a time.',
+  'could make a notification feel ignored.',
+  'is still trying to find the point in the settings menu.',
+  'would bring a map to a familiar room and still improvise.',
+  'has the processing speed of a calculator with stage fright.',
+  'could make a quick question need a season recap.',
+  'is the reason the phrase read the room exists.',
+  'would click refresh on a page that is already open.',
+  'has the organisation of a desk after exam week.',
+  'could make a simple explanation need subtitles.',
+  'is the human version of a connection timed out.',
+  'would somehow turn a shortcut key into a long press.',
+  'has the confidence of a draft saved as final.',
+  'could make a reminder forget to remind them.',
+  'is the reason the help button stays visible.',
+  'would need a compass to navigate a menu with three options.',
+  'has the energy of a phone at one percent with no charger.',
+  'could make a straight answer take the scenic route.',
+  'is still buffering, but at least the confidence is full signal.',
+  'would ask the FAQ a question already in the title.',
+  'has the problem-solving style of closing the app and hoping.',
+  'could make a simple task request a project manager.',
+  'is the final boss of unnecessary complications.'
 ];
 
 const data = new SlashCommandBuilder()
@@ -41,47 +133,43 @@ function pick(items) {
 }
 
 function makeRoast(name) {
-  return name + ' ' + pick(openers) + ' ' + pick(subjects) + ' ' + pick(endings);
+  return name + ' ' + pick(roasts);
 }
 
 function isFriendly(text) {
   if (typeof text !== 'string' || text.length < 3 || text.length > 500) return false;
-  const blocked = /\b(?:fuck|fucking|shit|bitch|bastard|asshole|slur|porn|sex|rape|suicide|kill|die|retard)\b/i;
-  return !blocked.test(text) && !/@everyone|@here|<@&?\d+>/i.test(text);
+  const blocked = /\\b(?:fuck|fucking|shit|bitch|bastard|asshole|slur|porn|sex|rape|suicide|kill|die|retard)\\b/i;
+  return !blocked.test(text) && !/@everyone|@here|<@&?\\d+>/i.test(text);
 }
 
 async function getApiRoast(name) {
   const base = process.env.ROAST_API_URL;
   if (!base) return null;
-
-  const root = base.replace(/\/+$/, '');
+  const root = base.replace(/\\/+$/, '');
   const url = root + '/v1/wit/roast/' + encodeURIComponent(name) + '/?mood=funny&length=short';
   const response = await fetch(url, { signal: AbortSignal.timeout(4500) });
   if (!response.ok) throw new Error('Roast API returned ' + response.status);
-  const data = await response.json();
-  return isFriendly(data.response) ? data.response : null;
+  const result = await response.json();
+  return isFriendly(result.response) ? result.response : null;
 }
 
 async function execute(i) {
   const target = i.options.getUser('target');
   await i.deferReply();
-
   let line;
   try {
     line = await getApiRoast(target.username);
   } catch (error) {
-    console.warn('Roast API unavailable; using built-in generator:', error.message);
+    console.warn('Roast API unavailable; using built-in collection:', error.message);
   }
   if (!line) line = makeRoast(target.username);
-
   const embed = new EmbedBuilder()
     .setColor('#1B1230')
-    .setTitle('🔥 After-Hours Roast')
-    .setDescription(target.toString() + '\n\n' + line)
+    .setTitle('After-Hours Roast')
+    .setDescription(target.toString() + '\\n\\n' + line)
     .setThumbnail(target.displayAvatarURL({ size: 128 }))
     .setFooter({ text: 'Friendly fire only • Keep it fun' });
-
   return i.editReply({ embeds: [embed], allowedMentions: { parse: [] } });
 }
 
-module.exports = { data, execute };
+module.exports = { data, execute, roasts };
