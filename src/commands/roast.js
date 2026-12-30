@@ -126,7 +126,7 @@ const roasts = [
 
 const { getGuildConfig, updateGuildConfig } = require('../storage/config');
 const categories = ['random', 'tech', 'chaotic', 'dry'];
-const categoryRoasts = Object.fromEntries(categories.map((category, group) => [category, roasts.filter((_, index) => category === 'random' || index % 3 === group)]));
+const categoryRoasts = Object.fromEntries(categories.map((category, group) => [category, roasts.filter((_, index) => category === 'random' || index % 3 === (group - 1) % 3)]));
 const data = new SlashCommandBuilder().setName('roast').setDescription('Give a member a playful, friendly roast')
  .addUserOption(o=>o.setName('target').setDescription('Who should get roasted?').setRequired(true))
  .addStringOption(o=>o.setName('style').setDescription('Choose a roast style').addChoices(
