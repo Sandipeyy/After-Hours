@@ -1,6 +1,6 @@
 const fs=require('node:fs');const path=require('node:path');
 const DATA_DIR=path.join(process.cwd(),'.data'),DATA_FILE=path.join(DATA_DIR,'guild-config.json');
-const DEFAULTS={welcome:{enabled:false,channelId:null,title:'Welcome to {server}!',message:'Hey {user}, welcome aboard! You are member #{member_count}.',color:'#5865F2',footer:null,image:null},goodbye:{enabled:false,channelId:null,title:'Goodbye!',message:'**{username}** has left the server.',color:'#5865F2',footer:null,image:null},meme:{enabled:false,channelId:null,intervalMinutes:30,source:'both',recentIds:[]}};
+const DEFAULTS={welcome:{enabled:false,channelId:null,title:'Welcome to {server}!',message:'Hey {user}, welcome aboard! You are member #{member_count}.',color:'${purple}',footer:null,image:null},goodbye:{enabled:false,channelId:null,title:'Goodbye!',message:'**{username}** has left the server.',color:'#5865F2',footer:null,image:null},meme:{enabled:false,channelId:null,intervalMinutes:30,source:'both',recentIds:[]}};
 function cloneDefaults(){return JSON.parse(JSON.stringify(DEFAULTS));}
 function readAll(){try{return JSON.parse(fs.readFileSync(DATA_FILE,'utf8'));}catch(e){if(e.code!=='ENOENT')console.error('Could not read guild settings:',e);return {};}}
 function writeAll(data){fs.mkdirSync(DATA_DIR,{recursive:true});const tmp=DATA_FILE+'.tmp';fs.writeFileSync(tmp,JSON.stringify(data,null,2)+'\n','utf8');fs.renameSync(tmp,DATA_FILE);}
