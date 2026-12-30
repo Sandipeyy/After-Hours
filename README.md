@@ -56,7 +56,7 @@ The GitHub Actions workflow can register commands for a specific server. Add DIS
 
 ## Data
 
-Settings and warning records are stored in .data/guild-config.json. Keep .env and .data private. Back up the JSON file before moving or resetting the bot host.
+Settings and warning records are stored in guild-config.json. Locally, the file lives in .data/. On Railway, the bot automatically uses RAILWAY_VOLUME_MOUNT_PATH when a Volume is attached, so the JSON file stays on persistent storage across restarts and redeploys.\n\n### Railway persistent storage\n\n1. Open the After-Hours service in your Railway project.\n2. Add a Volume to that service and set its mount path to `/data`.\n3. Redeploy the service. No extra environment variable is needed; Railway provides RAILWAY_VOLUME_MOUNT_PATH automatically.\n4. Keep the Volume attached to this same service. Do not delete or wipe it, because that permanently removes the saved settings and warnings.\n\nThe app also supports a custom DATA_DIR environment variable, which takes priority over Railway's automatic mount path. Back up guild-config.json before making storage changes. Keep .env and the data file private.
 
 ## License
 
