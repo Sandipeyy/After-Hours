@@ -6,8 +6,9 @@ A personal Discord server companion for welcome messages, goodbyes, and schedule
 
 - Automatically generated midnight-purple welcome and goodbye cards with member avatars and server details.
 - Default welcome and goodbye messages are ready to use after setup.
-- Simple setup commands select a channel and enable the feature in one step.
-- Configurable welcome and goodbye embeds with channel, title, message, color, footer, and an optional additional image.
+- One setup command configures both greeting channels and enables them.
+- Customizable greeting messages, titles, footers, and optional images.
+- All bot embeds use the After-Hours midnight-purple color.
 - Message placeholders: `{user}`, `{username}`, `{server}`, and `{member_count}`.
 - Welcome and goodbye previews.
 - Automatic memes from the configured providers, with intervals from 1 minute to 24 hours. Provider details are not shown in posted messages or status.
@@ -17,10 +18,12 @@ A personal Discord server companion for welcome messages, goodbyes, and schedule
 
 ## Commands
 
-- `/welcome setup channel:#channel` — choose a channel and enable welcome messages with the default card and message.
-- `/welcome status`, `/welcome test`, `/welcome message`, `/welcome title`, `/welcome color`, `/welcome footer`, `/welcome image`, `/welcome channel`, `/welcome enable`, `/welcome disable`.
-- `/goodbye setup channel:#channel` — choose a channel and enable goodbye messages with the default card and message.
-- `/goodbye status`, `/goodbye test`, `/goodbye message`, `/goodbye title`, `/goodbye color`, `/goodbye footer`, `/goodbye image`, `/goodbye channel`, `/goodbye enable`, `/goodbye disable`.
+- `/greetings setup` — choose a welcome channel and a goodbye channel; both features are enabled with the defaults.
+- `/greetings status` — view both configurations.
+- `/greetings test type:Welcome` or `/greetings test type:Goodbye` — preview a greeting.
+- `/greetings channel type:Welcome channel:#channel` — change one channel.
+- `/greetings message`, `/greetings title`, `/greetings footer`, `/greetings image` — customize either greeting using the `type` option.
+- `/greetings enable` and `/greetings disable` — enable or disable either greeting using the `type` option.
 - `/meme now`, `/meme status`, `/meme start`, `/meme stop`, `/meme interval`, `/meme channel`, `/meme source`.
 
 Meme intervals: 1, 5, 10, 15, 30 minutes; 1, 2, 6, 12, or 24 hours.
