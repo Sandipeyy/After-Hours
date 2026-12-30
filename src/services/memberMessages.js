@@ -52,21 +52,21 @@ async function createMemberCard(member,isWelcome){
   ctx.textAlign='left';ctx.textBaseline='alphabetic';
   ctx.fillStyle=isWelcome?COLORS.accent:'#B9A4D6';
   ctx.font='700 18px sans-serif';
-  ctx.fillText(isWelcome?'WELCOME TO THE SERVER':'UNTIL NEXT TIME',360,112);
+  ctx.fillText(isWelcome?'YOU MADE IT':'UNTIL NEXT TIME',360,112);
   const size=fitText(ctx,name,540,58,30);
   ctx.font='700 '+size+'px sans-serif';ctx.fillStyle=COLORS.text;
   ctx.fillText(name,360,185);
   ctx.font='400 25px sans-serif';ctx.fillStyle='#C4B5FD';
-  ctx.fillText(isWelcome?"We're glad you're here.":"Thanks for being part of it.",360,228);
+  ctx.fillText(isWelcome?'Make yourself at home.':'Thanks for being part of the story.',360,228);
 
   ctx.font='700 15px sans-serif';ctx.fillStyle=COLORS.muted;
-  const detail=isWelcome?'MEMBER #'+member.guild.memberCount.toLocaleString():'WE’LL REMEMBER YOU';
+  const detail=isWelcome?'MEMBER #'+member.guild.memberCount.toLocaleString():'THE DOOR IS ALWAYS OPEN';
   ctx.fillText(detail,360,267);
 
   ctx.strokeStyle='rgba(196,181,253,0.22)';ctx.beginPath();ctx.moveTo(78,292);ctx.lineTo(946,292);ctx.stroke();
   ctx.font='700 14px sans-serif';ctx.fillStyle='#C4B5FD';ctx.fillText('AFTER-HOURS',80,318);
   ctx.textAlign='right';ctx.font='400 13px sans-serif';ctx.fillStyle='#8E7CA8';
-  ctx.fillText(isWelcome?'A NEW CHAPTER BEGINS':'TAKE CARE',944,318);
+  ctx.fillText(isWelcome?'GOOD TO HAVE YOU HERE':'SEE YOU AROUND',944,318);
   return canvas.toBuffer('image/png');
 }
 
