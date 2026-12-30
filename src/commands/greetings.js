@@ -12,7 +12,9 @@ const data = new SlashCommandBuilder().setName('greetings').setDescription('Conf
 .addStringOption(o=>o.setName('welcome_footer').setDescription('Welcome embed footer').setMaxLength(2048))
 .addStringOption(o=>o.setName('goodbye_footer').setDescription('Goodbye embed footer').setMaxLength(2048))
 .addStringOption(o=>o.setName('welcome_image').setDescription('Welcome image URL').setMaxLength(1000))
-.addStringOption(o=>o.setName('goodbye_image').setDescription('Goodbye image URL').setMaxLength(1000)))
+.addStringOption(o=>o.setName('goodbye_image').setDescription('Goodbye image URL').setMaxLength(1000))
+.addBooleanOption(o=>o.setName('welcome_enabled').setDescription('Enable or disable welcome messages'))
+.addBooleanOption(o=>o.setName('goodbye_enabled').setDescription('Enable or disable goodbye messages')))
 .addSubcommand(s=>s.setName('status').setDescription('View current greeting settings'));
 async function execute(i){
  if(!await requireManage(i))return;
