@@ -1,0 +1,4 @@
+const {EmbedBuilder}=require('discord.js');const {renderMessage,validColor}=require('../utils/messages');
+function buildMemberEmbed(member,s,isWelcome){const e=new EmbedBuilder().setColor(validColor(s.color)).setDescription(renderMessage(s.message,member));if(s.title)e.setTitle(renderMessage(s.title,member));if(s.footer)e.setFooter({text:renderMessage(s.footer,member)});if(s.image)e.setImage(s.image);if(member.user?.displayAvatarURL)e.setThumbnail(member.user.displayAvatarURL({size:256}));return {embeds:[e],allowedMentions:{users:isWelcome?[member.id]:[],parse:[],roles:false,repliedUser:false}};}
+async function sendMemberMessage(member,s,isWelcome){if(!s.enabled||!s.channelId)return;const c=await member.guild.channels.fetch(s.channelId).catch(()=>null);if(c?.isTextBased())await c.send(buildMemberEmbed(member,s,isWelcome));}
+module.exports={buildMemberEmbed,sendMemberMessage};

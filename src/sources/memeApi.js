@@ -1,0 +1,2 @@
+async function getApiMeme(){const r=await fetch('https://meme-api.com/gimme',{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Meme API returned '+r.status);const p=await r.json();if(p.nsfw||p.spoiler||!p.url||!/^https?:/.test(p.url))throw Error('Meme API returned an unsuitable post');return {id:'api:'+(p.postLink||p.url),title:p.title||'A meme for you',url:p.url,source:'Meme API',permalink:p.postLink||p.url};}
+module.exports={getApiMeme};
