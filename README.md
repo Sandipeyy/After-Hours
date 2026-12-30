@@ -7,7 +7,7 @@ A personal Discord server companion for greetings, memes, moderation and communi
 - Midnight-purple welcome and goodbye cards with member avatars and server details.
 - Guided greeting setup with optional channels, messages, titles, footers and images.
 - Automatic memes with configurable channel, source and interval.
-- Ship compatibility game and 120+ built-in friendly roasts, with optional API-powered lines.
+- Ship compatibility game and 120+ built-in friendly roasts across four styles, anti-repeat history, and optional API-powered lines.
 - Member warnings stored with moderator, reason and timestamp.
 - Formatted server announcements.
 - Automatic role assignment for new members.
@@ -20,7 +20,7 @@ A personal Discord server companion for greetings, memes, moderation and communi
 | Command | Description |
 |---|---|
 | /greetings setup | Configure greeting channels and content |
-| /greetings status | View greeting settings |
+| /greetings status | View greeting settings |\n| /greetings preview | Preview a welcome or goodbye card privately |
 | /meme setup | Configure channel, interval, source and automatic posting |
 | /meme status | View meme settings |
 | /meme now | Post a meme immediately |
@@ -35,7 +35,7 @@ A personal Discord server companion for greetings, memes, moderation and communi
 | /reactionrole remove | Remove a reaction role configuration |
 | /profile | View your profile or another member's profile |
 | /ship | Generate a compatibility score |
-| /roast | Give a member a random friendly roast |
+| /roast | Give a member a friendly roast; choose random, tech, chaotic or dry humour |
 
 ## Permissions and intents
 
@@ -56,7 +56,7 @@ The GitHub Actions workflow can register commands for a specific server. Add DIS
 
 ## Data
 
-Settings and warning records are stored in guild-config.json. Locally, the file lives in .data/. On Railway, the bot automatically uses RAILWAY_VOLUME_MOUNT_PATH when a Volume is attached, so the JSON file stays on persistent storage across restarts and redeploys.
+Settings, warning records and recent roast history are stored in guild-config.json. Locally, the file lives in .data/. On Railway, the bot automatically uses RAILWAY_VOLUME_MOUNT_PATH when a Volume is attached, so the JSON file stays on persistent storage across restarts and redeploys.
 
 ### Railway persistent storage
 

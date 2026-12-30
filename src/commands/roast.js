@@ -123,53 +123,24 @@ const roasts = [
   'is the final boss of unnecessary complications.'
 ];
 
-const data = new SlashCommandBuilder()
-  .setName('roast')
-  .setDescription('Give a member a playful, friendly roast')
-  .addUserOption(o => o.setName('target').setDescription('Who should get roasted?').setRequired(true));
 
-function pick(items) {
-  return items[Math.floor(Math.random() * items.length)];
+const { getGuildConfig, updateGuildConfig } = require('../storage/config');
+const categories = ['random', 'tech', 'chaotic', 'dry'];
+const categoryRoasts = Object.fromEntries(categories.map((category, group) => [category, roasts.filter((_, index) => category === 'random' || index % 3 === group)]));
+const data = new SlashCommandBuilder().setName('roast').setDescription('Give a member a playful, friendly roast')
+ .addUserOption(o=>o.setName('target').setDescription('Who should get roasted?').setRequired(true))
+ .addStringOption(o=>o.setName('style').setDescription('Choose a roast style').addChoices(
+  {name:'Random',value:'random'},{name:'Tech',value:'tech'},{name:'Chaotic',value:'chaotic'},{name:'Dry humour',value:'dry'}));
+function isFriendly(value){if(typeof value!=='string'||value.trim().length<3||value.length>500)return false;const blocked=/\b(?:fuck|fucking|shit|bitch|bastard|asshole|porn|sex|rape|suicide|kill|die|retard)\b/i;return !blocked.test(value)&&!/@everyone|@here|<@&?\d+>/i.test(value);}
+async function getApiRoast(name,style){const base=process.env.ROAST_API_URL;if(!base)return null;const url=base.replace(/\/+$/,'')+'/v1/wit/roast/'+encodeURIComponent(name)+'/?mood='+encodeURIComponent(style==='random'?'funny':style)+'&length=short';const response=await fetch(url,{signal:AbortSignal.timeout(4500)});if(!response.ok)throw Error('Roast API returned '+response.status);const result=await response.json();return isFriendly(result.response)?result.response.trim():null;}
+async function execute(i){
+ const target=i.options.getUser('target'),style=i.options.getString('style')||'random',config=getGuildConfig(i.guildId),history=config.roastHistory?.[target.id]||[],pool=categoryRoasts[style]||roasts;
+ const available=pool.filter(line=>!history.includes(line)),fallback=available[Math.floor(Math.random()*available.length)]||pool[0];
+ await i.deferReply();let line;
+ try{line=await getApiRoast(target.username,style);}catch(error){console.warn('Roast API unavailable; using built-in collection:',error.message);}
+ if(!line||history.includes(line))line=fallback;
+ updateGuildConfig(i.guildId,'roastHistory',{...(config.roastHistory||{}),[target.id]:[...history,line].slice(-8)});
+ const embed=new EmbedBuilder().setColor('#1B1230').setTitle('After-Hours Roast').setDescription(target.toString()+'\n\n'+line).setThumbnail(target.displayAvatarURL({size:128})).setFooter({text:'Friendly fire only • Keep it fun'});
+ return i.editReply({embeds:[embed],allowedMentions:{parse:[]}});
 }
-
-function makeRoast(name) {
-  return name + ' ' + pick(roasts);
-}
-
-function isFriendly(text) {
-  if (typeof text !== 'string' || text.length < 3 || text.length > 500) return false;
-  const blocked = /\\b(?:fuck|fucking|shit|bitch|bastard|asshole|slur|porn|sex|rape|suicide|kill|die|retard)\\b/i;
-  return !blocked.test(text) && !/@everyone|@here|<@&?\\d+>/i.test(text);
-}
-
-async function getApiRoast(name) {
-  const base = process.env.ROAST_API_URL;
-  if (!base) return null;
-  const root = base.replace(/\\/+$/, '');
-  const url = root + '/v1/wit/roast/' + encodeURIComponent(name) + '/?mood=funny&length=short';
-  const response = await fetch(url, { signal: AbortSignal.timeout(4500) });
-  if (!response.ok) throw new Error('Roast API returned ' + response.status);
-  const result = await response.json();
-  return isFriendly(result.response) ? result.response : null;
-}
-
-async function execute(i) {
-  const target = i.options.getUser('target');
-  await i.deferReply();
-  let line;
-  try {
-    line = await getApiRoast(target.username);
-  } catch (error) {
-    console.warn('Roast API unavailable; using built-in collection:', error.message);
-  }
-  if (!line) line = makeRoast(target.username);
-  const embed = new EmbedBuilder()
-    .setColor('#1B1230')
-    .setTitle('After-Hours Roast')
-    .setDescription(target.toString() + '\\n\\n' + line)
-    .setThumbnail(target.displayAvatarURL({ size: 128 }))
-    .setFooter({ text: 'Friendly fire only • Keep it fun' });
-  return i.editReply({ embeds: [embed], allowedMentions: { parse: [] } });
-}
-
-module.exports = { data, execute, roasts };
+module.exports={data,execute,roasts};
