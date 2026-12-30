@@ -22,6 +22,7 @@ async function execute(i){
  const fields=[['welcome','channelId','welcome_channel','channel'],['goodbye','channelId','goodbye_channel','channel'],['welcome','message','welcome_message'],['goodbye','message','goodbye_message'],['welcome','title','welcome_title'],['goodbye','title','goodbye_title'],['welcome','footer','welcome_footer'],['goodbye','footer','goodbye_footer'],['welcome','image','welcome_image'],['goodbye','image','goodbye_image']];
  let count=0;
  for(const [section,key,name,kind] of fields){const value=kind==='channel'?i.options.getChannel(name):i.options.getString(name);if(value!==null){updateGuildConfig(i.guildId,section,{[key]:kind==='channel'?value.id:value,enabled:true});count++;}}
+ for(const [section,name] of [['welcome','welcome_enabled'],['goodbye','goodbye_enabled']]){const enabled=i.options.getBoolean(name);if(enabled!==null){updateGuildConfig(i.guildId,section,{enabled});count++;}}
  const c=getGuildConfig(i.guildId);
  return i.reply({content:count?'Saved '+count+' greeting setting(s).\nWelcome: '+(c.welcome.channelId?'<#'+c.welcome.channelId+'>':'No channel')+'\nGoodbye: '+(c.goodbye.channelId?'<#'+c.goodbye.channelId+'>':'No channel')+'\nUse /greetings status to review.':'Choose setup options to update channels or content. Use /greetings status to view current settings.',ephemeral:true});
 }
