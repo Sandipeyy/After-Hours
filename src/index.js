@@ -14,13 +14,13 @@ function setBotPresence(readyClient){
     type:ActivityType.Custom,
     state:process.env.BOT_ACTIVITY_TEXT||'discord.gg/2E4xRvGEzQ'
   }];
-  const streamUrl=process.env.BOT_TWITCH_URL;
+  const streamUrl=process.env.BOT_TWITCH_URL||'https://www.twitch.tv/discord';
   if(streamUrl){
     try{
       const parsed=new URL(streamUrl);
       if(!['twitch.tv','www.twitch.tv','youtube.com','www.youtube.com','youtu.be'].includes(parsed.hostname))throw Error('Use a Twitch or YouTube channel URL.');
       activities.unshift({
-        name:process.env.BOT_STREAMING_TEXT||'After-Hours Radio',
+        name:process.env.BOT_STREAMING_TEXT||'discord.gg/2E4xRvGEzQ',
         type:ActivityType.Streaming,
         url:streamUrl
       });
