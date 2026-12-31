@@ -4,16 +4,15 @@ A personal Discord server companion for greetings, memes, moderation and communi
 
 ## Features
 
-- Personalized midnight-purple welcome and goodbye cards with member avatars, soft lighting and member details.
+- Personalized midnight-purple welcome and goodbye cards with member avatars and member details.
+- Welcome and goodbye messages delivered to the configured server channel and the member's DM.
 - Guided greeting setup with configurable channels, messages, titles, footers and optional images.
 - Private greeting previews before enabling messages.
 - Automatic memes with configurable channel, source and posting interval.
-- Ship compatibility game and 120+ built-in friendly roasts across four styles, with anti-repeat history and optional API-powered lines.
-- Member warnings stored with moderator, reason and timestamp.
-- Formatted server announcements.
-- Automatic role assignment for new members.
-- Reaction-based role selection.
-- Member profiles with join date, account age, roles and warning count.
+- Ship compatibility results with a stable score for each pair.
+- 120+ built-in friendly roasts across four styles, with anti-repeat history and optional API-powered lines.
+- Member profiles with join date, account age, server tenure, boost status, roles and warning count.
+- Member warnings, formatted announcements, autoroles and reaction roles.
 - Per-server JSON settings; no database required.
 
 ## Commands
@@ -28,7 +27,8 @@ A personal Discord server companion for greetings, memes, moderation and communi
 | `/meme status` | View meme settings |
 | `/meme now` | Post a meme immediately |
 | `/roast` | Give a member a friendly roast in random, tech, chaotic or dry style |
-| `/ship` | Generate a just-for-fun compatibility score |
+| `/ship` | Generate a just-for-fun compatibility score for two members |
+| `/profile` | View a member's server profile |
 | `/warn` | Record a member warning |
 | `/warnings` | View a member's latest warnings |
 | `/announcement` | Publish a formatted announcement |
@@ -38,7 +38,6 @@ A personal Discord server companion for greetings, memes, moderation and communi
 | `/reactionrole create` | Create a reaction role message |
 | `/reactionrole list` | List reaction role messages |
 | `/reactionrole remove` | Remove a reaction role configuration |
-| `/profile` | View your profile or another member's profile |
 
 ## Greeting defaults
 
@@ -51,6 +50,8 @@ Goodbye title: `Until next time, {username}.`
 Goodbye message: “The night won't be quite the same without you, {username}. Thanks for being part of {server}. Wherever you go next, take care — you're always welcome back.”
 
 Available placeholders: `{user}`, `{username}`, `{server}`, and `{member_count}`.
+
+Both greeting types are sent to the configured channel and to the member's DM. Discord may block the DM when the member's privacy settings or server relationship do not allow it; channel delivery is independent and still proceeds.
 
 ## Permissions and intents
 
