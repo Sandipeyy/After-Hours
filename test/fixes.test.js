@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+test('corrupted settings are never overwritten',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ah-')),file=path.join(dir,'guild-config.json');fs.writeFileSync(file,'{bad');process.env.DATA_DIR=dir;const {getGuildConfig}=require('../src/storage/config');assert.throws(()=>getGuildConfig('1'));assert.equal(fs.readFileSync(file,'utf8'),'{bad');});

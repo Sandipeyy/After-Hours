@@ -126,7 +126,46 @@ const roasts = [
 
 const { getGuildConfig, updateGuildConfig } = require('../storage/config');
 const categories = ['random', 'tech', 'chaotic', 'dry'];
-const categoryRoasts = Object.fromEntries(categories.map((category, group) => [category, roasts.filter((_, index) => category === 'random' || index % 3 === (group - 1) % 3)]));
+const techRoasts = [
+  'has commit messages that just say "stuff".',
+  'pushes straight to main and calls it confidence.',
+  'is running outdated firmware.',
+  'has a password that is one birthday away from public knowledge.',
+  'treats restarting the router as advanced engineering.',
+  'would deploy on a Friday and then go offline.',
+  'has more open tabs than working ideas.',
+  'reads the error message only as a last resort.',
+  'is a memory leak with a username.',
+  'still has not installed that update from last year.',
+  'would clear the cache to fix a flat tyre.',
+  'has lag in real life.',
+];
+const chaoticRoasts = [
+  'would bring fireworks to a candlelit dinner.',
+  'plans ahead by at least four whole seconds.',
+  'would start a group project at 3 a.m. and name it Trust Me.',
+  'treats every warning sign as a personal invitation.',
+  'would adopt a goose and ask questions later.',
+  'cooks like the smoke alarm is a timer.',
+  'has a backup plan that is just the first plan, louder.',
+  'would challenge a revolving door and lose.',
+  'packs for a weekend like it is an evacuation.',
+  'could turn a trip to the shop into local folklore.',
+];
+const dryRoasts = [
+  'is certainly here.',
+  'has made choices. Several of them.',
+  'brings a level of expertise best described as present.',
+  'is at their most helpful when offline.',
+  'has never let being wrong slow them down.',
+  'is an acquired taste, still being acquired.',
+  'tells stories with no rush to reach the end.',
+  'has potential, and is keeping it very safe.',
+  'is consistent, which is not always a compliment.',
+  'contributes to the silence in meaningful ways.',
+];
+
+const categoryRoasts = { random: [...roasts, ...techRoasts, ...chaoticRoasts, ...dryRoasts], tech: techRoasts, chaotic: chaoticRoasts, dry: dryRoasts };
 const data = new SlashCommandBuilder().setName('roast').setDescription('Give a member a playful, friendly roast')
  .addUserOption(o=>o.setName('target').setDescription('Who should get roasted?').setRequired(true))
  .addStringOption(o=>o.setName('style').setDescription('Choose a roast style').addChoices(
@@ -166,4 +205,4 @@ async function execute(i){
   .setTimestamp();
  return i.editReply({embeds:[embed],allowedMentions:{parse:[]}});
 }
-module.exports={data,execute,roasts};
+module.exports={cooldown:10,data,execute,roasts};

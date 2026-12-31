@@ -36,4 +36,4 @@ async function execute(i){
   .setThumbnail(first.displayAvatarURL({size:256})).setFooter({text:'Just for fun · Same pair, same score'});
  return i.reply({embeds:[e],allowedMentions:{parse:[]}});
 }
-module.exports={data,execute};
+module.exports={cooldown:10,data,execute};
