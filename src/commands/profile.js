@@ -12,7 +12,7 @@ async function execute(i){
  const config=getGuildConfig(i.guildId);
  const warnings=config.warnings.filter(w=>w.userId===user.id).length;
  const roles=member.roles.cache.filter(role=>role.id!==i.guildId).sort((a,b)=>b.position-a.position);
- const roleText=roles.size?roles.map(role=>role.toString()).slice(0,12).join(' · '):'No assigned roles';
+ const roleText=roles.size?roles.map(role=>role.toString()).slice(0,12).join(' · ').slice(0,1000):'No assigned roles';
  const joined=member.joinedTimestamp,created=user.createdTimestamp;
  const accountAge=Math.max(0,Math.floor((Date.now()-created)/86400000));
  const serverAge=joined?Math.max(0,Math.floor((Date.now()-joined)/86400000)):0;
