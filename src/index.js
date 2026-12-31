@@ -10,8 +10,9 @@ const cooldowns=new Map();
 client.commands=new Collection(commands.map(c=>[c.data.name,c]));
 function setBotPresence(readyClient){
   const activities=[{
-    name:process.env.BOT_ACTIVITY_TEXT||'discord.gg/2E4xRvGEzQ',
-    type:ActivityType.Watching
+    name:'After-Hours',
+    type:ActivityType.Custom,
+    state:process.env.BOT_ACTIVITY_TEXT||'discord.gg/2E4xRvGEzQ'
   }];
   const streamUrl=process.env.BOT_TWITCH_URL;
   if(streamUrl){
