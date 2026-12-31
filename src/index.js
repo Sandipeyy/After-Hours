@@ -1,14 +1,43 @@
 require('dotenv').config();
-const {Client,GatewayIntentBits,Partials,Events,Collection}=require('discord.js');
+const {Client,GatewayIntentBits,Partials,Events,Collection,ActivityType}=require('discord.js');
 const {getGuildConfig}=require('./storage/config');
 const {sendMemberMessage}=require('./services/memberMessages');
 const scheduler=require('./services/memeScheduler');
 const commands=require('./commands');
 if(!process.env.DISCORD_TOKEN)throw Error('DISCORD_TOKEN is missing. Copy .env.example to .env and add your bot token.');
-const client=new Client({intents:[GatewayIntentBits.Guilds,GatewayIntentBits.GuildMembers,GatewayIntentBits.GuildMessages,GatewayIntentBits.MessageContent,GatewayIntentBits.GuildMessageReactions],partials:[Partials.GuildMember,Partials.User,Partials.Message,Partials.Channel,Partials.Reaction]});
+const client=new Client({intents:[GatewayIntentBits.Guilds,GatewayIntentBits.GuildMembers,GatewayIntentBits.GuildMessages,GatewayIntentBits.MessageContent,GatewayIntentBits.GuildMessageReactions,GatewayIntentBits.GuildVoiceStates],partials:[Partials.GuildMember,Partials.User,Partials.Message,Partials.Channel,Partials.Reaction]});
 const cooldowns=new Map();
 client.commands=new Collection(commands.map(c=>[c.data.name,c]));
-client.once(Events.ClientReady,ready=>{console.log('After-Hours is online as '+ready.user.tag);scheduler.restore(client);require('./services/lofiService').restore(client);require('./services/birthdayScheduler').start(client);require('./services/reminderScheduler').start(client);});
+function setBotPresence(readyClient){
+  const activities=[{
+    name:'After-Hours',
+    type:ActivityType.Custom,
+    state:process.env.BOT_ACTIVITY_TEXT||'discord.gg/2E4xRvGEzQ'
+  }];
+  const streamUrl=process.env.BOT_TWITCH_URL||'https://www.twitch.tv/discord';
+  if(streamUrl){
+    try{
+      const parsed=new URL(streamUrl);
+      if(!['twitch.tv','www.twitch.tv','youtube.com','www.youtube.com','youtu.be'].includes(parsed.hostname))throw Error('Use a Twitch or YouTube channel URL.');
+      activities.unshift({
+        name:process.env.BOT_STREAMING_TEXT||'discord.gg/2E4xRvGEzQ',
+        type:ActivityType.Streaming,
+        url:streamUrl
+      });
+    }catch(error){
+      console.error('[Presence] Invalid BOT_TWITCH_URL:',error.message);
+    }
+  }
+  readyClient.user.setPresence({status:'online',activities});
+}
+client.once(Events.ClientReady,ready=>{
+  console.log('After-Hours is online as '+ready.user.tag);
+  setBotPresence(ready);
+  scheduler.restore(client);
+  require('./services/lofiService').restore(client);
+  require('./services/birthdayScheduler').start(client);
+  require('./services/reminderScheduler').start(client);
+});
 client.on(Events.GuildMemberAdd,async member=>{try{const c=getGuildConfig(member.guild.id);if(c.autorole.enabled&&c.autorole.roleId){const role=await member.guild.roles.fetch(c.autorole.roleId).catch(()=>null);if(role)await member.roles.add(role).catch(e=>console.error('Autorole failed:',e.message));}await sendMemberMessage(member,c.welcome,true).catch(e=>console.error('Welcome failed:',e));}catch(e){console.error('Member join failed:',e.message);}});
 client.on(Events.GuildMemberRemove,async member=>{try{await sendMemberMessage(member,getGuildConfig(member.guild.id).goodbye,false);}catch(e){console.error('Goodbye failed:',e.message);}});
 async function handleReaction(reaction,user,add){if(user.bot)return;if(reaction.partial){await reaction.fetch().catch(()=>null);if(reaction.partial)return;}const guild=reaction.message.guild;if(!guild)return;const c=getGuildConfig(guild.id),mapping=c.reactionRoles.find(x=>x.messageId===reaction.message.id&&x.emoji===reaction.emoji.toString());if(!mapping)return;const member=await guild.members.fetch(user.id).catch(()=>null),role=await guild.roles.fetch(mapping.roleId).catch(()=>null);if(!member||!role)return;const me=await guild.members.fetchMe();if(role.position>=me.roles.highest.position)return;await (add?member.roles.add(role):member.roles.remove(role)).catch(e=>console.error('Reaction role failed:',e.message));}
