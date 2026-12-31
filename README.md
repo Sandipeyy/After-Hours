@@ -4,10 +4,11 @@ A personal Discord server companion for greetings, memes, moderation and communi
 
 ## Features
 
-- Midnight-purple welcome and goodbye cards with member avatars and server details.
-- Guided greeting setup with optional channels, messages, titles, footers and images.
-- Automatic memes with configurable channel, source and interval.
-- Ship compatibility game and 120+ built-in friendly roasts across four styles, anti-repeat history, and optional API-powered lines.
+- Personalized midnight-purple welcome and goodbye cards with member avatars, soft lighting and member details.
+- Guided greeting setup with configurable channels, messages, titles, footers and optional images.
+- Private greeting previews before enabling messages.
+- Automatic memes with configurable channel, source and posting interval.
+- Ship compatibility game and 120+ built-in friendly roasts across four styles, with anti-repeat history and optional API-powered lines.
 - Member warnings stored with moderator, reason and timestamp.
 - Formatted server announcements.
 - Automatic role assignment for new members.
@@ -19,23 +20,37 @@ A personal Discord server companion for greetings, memes, moderation and communi
 
 | Command | Description |
 |---|---|
-| /greetings setup | Configure greeting channels and content |
-| /greetings status | View greeting settings |\n| /greetings preview | Preview a welcome or goodbye card privately |
-| /meme setup | Configure channel, interval, source and automatic posting |
-| /meme status | View meme settings |
-| /meme now | Post a meme immediately |
-| /warn | Record a member warning |
-| /warnings | View a member's latest warnings |
-| /announcement | Publish a formatted announcement |
-| /autorole setup | Set the role for new members |
-| /autorole status | View autorole settings |
-| /autorole disable | Turn autorole off |
-| /reactionrole create | Create a reaction role message |
-| /reactionrole list | List reaction role messages |
-| /reactionrole remove | Remove a reaction role configuration |
-| /profile | View your profile or another member's profile |
-| /ship | Generate a compatibility score |
-| /roast | Give a member a friendly roast; choose random, tech, chaotic or dry humour |
+| `/greetings setup` | Configure welcome and goodbye channels, messages and card options |
+| `/greetings status` | View greeting settings |
+| `/greetings preview type:welcome` | Preview the welcome card and message privately |
+| `/greetings preview type:goodbye` | Preview the goodbye card and message privately |
+| `/meme setup` | Configure channel, interval, source and automatic posting |
+| `/meme status` | View meme settings |
+| `/meme now` | Post a meme immediately |
+| `/roast` | Give a member a friendly roast in random, tech, chaotic or dry style |
+| `/ship` | Generate a just-for-fun compatibility score |
+| `/warn` | Record a member warning |
+| `/warnings` | View a member's latest warnings |
+| `/announcement` | Publish a formatted announcement |
+| `/autorole setup` | Set the role for new members |
+| `/autorole status` | View autorole settings |
+| `/autorole disable` | Turn autorole off |
+| `/reactionrole create` | Create a reaction role message |
+| `/reactionrole list` | List reaction role messages |
+| `/reactionrole remove` | Remove a reaction role configuration |
+| `/profile` | View your profile or another member's profile |
+
+## Greeting defaults
+
+Welcome title: `Welcome to {server}!`
+
+Welcome message: “You've found your place in the after-hours, {user}. Welcome to {server}! You're member #{member_count}. Settle in, meet the community, and make yourself at home.”
+
+Goodbye title: `Until next time, {username}.`
+
+Goodbye message: “The night won't be quite the same without you, {username}. Thanks for being part of {server}. Wherever you go next, take care — you're always welcome back.”
+
+Available placeholders: `{user}`, `{username}`, `{server}`, and `{member_count}`.
 
 ## Permissions and intents
 
@@ -46,26 +61,19 @@ Moderation commands require Moderate Members. Announcements require Manage Serve
 ## Setup
 
 1. Install Node.js 20 or newer.
-2. Run npm install.
-3. Set DISCORD_TOKEN and DISCORD_CLIENT_ID.
-4. Enable Server Members Intent and invite the bot with bot and applications.commands scopes.
-5. Run npm run deploy.
-6. Run npm start.
+2. Run `npm install`.
+3. Set `DISCORD_TOKEN` and `DISCORD_CLIENT_ID`.
+4. Enable Server Members Intent and invite the bot with `bot` and `applications.commands` scopes.
+5. Run `npm run deploy`.
+6. Run `npm start`.
 
-The GitHub Actions workflow can register commands for a specific server. Add DISCORD_TOKEN and DISCORD_CLIENT_ID as repository secrets, then run the Register Discord Commands workflow with your server ID.
+The GitHub Actions workflow can register commands for a specific server. Add `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` as repository secrets, then run the Register Discord Commands workflow with your server ID.
 
 ## Data
 
-Settings, warning records and recent roast history are stored in guild-config.json. Locally, the file lives in .data/. On Railway, the bot automatically uses RAILWAY_VOLUME_MOUNT_PATH when a Volume is attached, so the JSON file stays on persistent storage across restarts and redeploys.
+Settings, warning records and recent roast history are stored in `guild-config.json`. Locally, the file lives in `.data/`. The app supports a custom `DATA_DIR` environment variable and also recognizes `RAILWAY_VOLUME_MOUNT_PATH` when a persistent volume is attached.
 
-### Railway persistent storage
-
-1. Open the After-Hours service in your Railway project.
-2. Add a Volume to that service and set its mount path to /data.
-3. Redeploy the service. No extra environment variable is needed; Railway provides RAILWAY_VOLUME_MOUNT_PATH automatically.
-4. Keep the Volume attached to this same service. Do not delete or wipe it, because that permanently removes the saved settings and warnings.
-
-The app also supports a custom DATA_DIR environment variable, which takes priority over Railway's automatic mount path. Back up guild-config.json before making storage changes. Keep .env and the data file private.
+Back up `guild-config.json` before making storage changes. Keep `.env` and the data file private.
 
 ## License
 
