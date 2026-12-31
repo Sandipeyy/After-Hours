@@ -134,13 +134,36 @@ const data = new SlashCommandBuilder().setName('roast').setDescription('Give a m
 function isFriendly(value){if(typeof value!=='string'||value.trim().length<3||value.length>500)return false;const blocked=/\b(?:fuck|fucking|shit|bitch|bastard|asshole|porn|sex|rape|suicide|kill|die|retard)\b/i;return !blocked.test(value)&&!/@everyone|@here|<@&?\d+>/i.test(value);}
 async function getApiRoast(name,style){const base=process.env.ROAST_API_URL;if(!base)return null;const url=base.replace(/\/+$/,'')+'/v1/wit/roast/'+encodeURIComponent(name)+'/?mood='+encodeURIComponent(style==='random'?'funny':style)+'&length=short';const response=await fetch(url,{signal:AbortSignal.timeout(4500)});if(!response.ok)throw Error('Roast API returned '+response.status);const result=await response.json();return isFriendly(result.response)?result.response.trim():null;}
 async function execute(i){
- const target=i.options.getUser('target'),style=i.options.getString('style')||'random',config=getGuildConfig(i.guildId),history=config.roastHistory?.[target.id]||[],pool=categoryRoasts[style]||roasts;
- const available=pool.filter(line=>!history.includes(line)),fallback=available[Math.floor(Math.random()*available.length)]||pool[0];
- await i.deferReply();let line;
- try{line=await getApiRoast(target.username,style);}catch(error){console.warn('Roast API unavailable; using built-in collection:',error.message);}
- if(!line||history.includes(line))line=fallback;
- updateGuildConfig(i.guildId,'roastHistory',{...(config.roastHistory||{}),[target.id]:[...history,line].slice(-8)});
- const embed=new EmbedBuilder().setColor('#1B1230').setTitle('After-Hours Roast').setDescription(target.toString()+'\n\n'+line).setThumbnail(target.displayAvatarURL({size:128})).setFooter({text:'Friendly fire only • Keep it fun'});
+ const target=i.options.getUser('target');
+ const requestedStyle=i.options.getString('style')||'random';
+ const style=categories.includes(requestedStyle)?requestedStyle:'random';
+ const config=getGuildConfig(i.guildId);
+ const stored=config.roastHistory?.[target.id];
+ const history=Array.isArray(stored)?stored:[];
+ const pool=categoryRoasts[style]||roasts;
+ const available=pool.filter(line=>!history.includes(line));
+ const fallbackPool=available.length?available:pool;
+ const fallback=fallbackPool[Math.floor(Math.random()*fallbackPool.length)];
+ await i.deferReply();
+ let line=null,source='After-Hours collection';
+ try{
+  const apiLine=await getApiRoast(target.globalName||target.username,style);
+  if(apiLine&&!history.includes(apiLine)){line=apiLine;source='Community roast API';}
+ }catch(error){
+  console.warn('Roast API unavailable; using built-in collection:',error.message);
+ }
+ if(!line)line=fallback;
+ const nextHistory=[...history,line].slice(-8);
+ updateGuildConfig(i.guildId,'roastHistory',{...(config.roastHistory||{}),[target.id]:nextHistory});
+ const styleLabels={random:'Random',tech:'Tech',chaotic:'Chaotic',dry:'Dry humour'};
+ const embed=new EmbedBuilder()
+  .setColor('#1B1230')
+  .setAuthor({name:'AFTER-HOURS  /  FRIENDLY FIRE',iconURL:i.client.user.displayAvatarURL()})
+  .setDescription(target.toString()+'\n\n**'+line+'**')
+  .setThumbnail(target.displayAvatarURL({size:256}))
+  .addFields({name:'Style',value:styleLabels[style],inline:true},{name:'Roast source',value:source,inline:true})
+  .setFooter({text:'All jokes · Keep it friendly'})
+  .setTimestamp();
  return i.editReply({embeds:[embed],allowedMentions:{parse:[]}});
 }
 module.exports={data,execute,roasts};
